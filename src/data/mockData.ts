@@ -1,4 +1,4 @@
-import type { MetricData, TimeSeriesData, DetailedData, DistributionData } from '../types';
+import type { MetricData, TimeSeriesData, DetailedData, DistributionData, GeoData } from '../types';
 
 export const metrics: MetricData[] = [
   {
@@ -100,3 +100,12 @@ export const distributionData: DistributionData[] = [
     color: '#8B5CF6',
   },
 ];
+
+// Generate geo data
+export const generateGeoData = (): GeoData[] => {
+  const regions = ['华北', '华东', '华南', '西南', '西北'];
+  return regions.map(region => ({
+    region,
+    value: Math.floor(Math.random() * 1000) + 100,
+  }));
+};
