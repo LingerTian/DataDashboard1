@@ -34,3 +34,8 @@ export interface DistributionData {
   value: number;
   color: string;
 }
+
+export interface GeoData {
+  region: string;
+  value: number;
+}

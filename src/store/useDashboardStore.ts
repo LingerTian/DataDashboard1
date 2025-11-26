@@ -1,13 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { MetricData, TimeSeriesData, DetailedData, FilterState, DistributionData } from '../types';
-import { metrics, generateTimeSeriesData, detailedData, distributionData } from '../data/mockData';
+import type { MetricData, TimeSeriesData, DetailedData, FilterState, DistributionData, GeoData } from '../types';
+import { metrics, generateTimeSeriesData, detailedData, distributionData, generateGeoData } from '../data/mockData';
+
+
 
 interface DashboardStore {
   metrics: MetricData[];
   timeSeriesData: TimeSeriesData[];
   detailedData: DetailedData[];
   distributionData: DistributionData[];
+  geoData: GeoData[];
   filters: FilterState;
   theme: 'light' | 'dark';
   
@@ -17,6 +20,7 @@ interface DashboardStore {
   updateMetrics: () => void;
   updateTimeSeriesData: () => void;
   updateDistributionData: () => void;
+  updateGeoData: () => void;
   toggleTheme: () => void;
 }
 
@@ -33,6 +37,7 @@ export const useDashboardStore = create<DashboardStore>()(
       timeSeriesData: generateTimeSeriesData(30),
       detailedData,
       distributionData,
+      geoData: generateGeoData(),
       filters: initialFilters,
       theme: 'light',
 
@@ -92,6 +97,10 @@ export const useDashboardStore = create<DashboardStore>()(
           }));
           return { distributionData: adjusted };
         });
+      },
+
+      updateGeoData: () => {
+        set({ geoData: generateGeoData() });
       },
 
       toggleTheme: () => {

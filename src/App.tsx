@@ -2,9 +2,10 @@ import React, { useEffect } from 'react';
 import Header from './components/Header';
 import MetricCard from './components/MetricCard';
 import LineChart from './components/LineChart';
-import DataTable from './components/DataTable';
+import DataTable from './components/DataTable.tsx';
 import PieChart from './components/PieChart';
 import FilterPanel from './components/FilterPanel';
+import GeoHeatMap from './components/GeoHeatMap';
 import { useDashboardStore } from './store/useDashboardStore';
 import type { FilterState } from './types';
 
@@ -14,6 +15,7 @@ const App: React.FC = () => {
     timeSeriesData,
     detailedData,
     distributionData,
+    geoData,
     filters,
     theme,
     setTimeRange,
@@ -74,7 +76,7 @@ const App: React.FC = () => {
           ))}
         </div>
         
-        {/* 图表区域 */}
+        {/* å›¾è¡¨åŒºåŸŸ */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           <div className="lg:col-span-2">
             <LineChart data={timeSeriesData} />
@@ -82,6 +84,11 @@ const App: React.FC = () => {
           <div>
             <PieChart data={distributionData} />
           </div>
+        </div>
+        
+        {/* åœ°ç�†çƒ­åŠ›å›¾ */}
+        <div className="mb-6">
+          <GeoHeatMap data={geoData} title="ä¸åœ°åŒºæ•°æ®é‡�" />
         </div>
         
         {/* 数据表格 */}
