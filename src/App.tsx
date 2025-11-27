@@ -4,6 +4,7 @@ import MetricCard from './components/MetricCard';
 import LineChart from './components/LineChart';
 import DataTable from './components/DataTable';
 import PieChart from './components/PieChart';
+import HeatMap from './components/HeatMap';
 import FilterPanel from './components/FilterPanel';
 import { useDashboardStore } from './store/useDashboardStore';
 import type { FilterState } from './types';
@@ -81,6 +82,13 @@ const App: React.FC = () => {
           </div>
           <div>
             <PieChart data={distributionData} />
+          </div>
+        </div>
+        
+        {/* 热力图区域 */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <div className="lg:col-span-3">
+            <HeatMap data={distributionData} />
           </div>
         </div>
         

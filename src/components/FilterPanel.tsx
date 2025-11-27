@@ -8,27 +8,28 @@ interface FilterPanelProps {
 }
 
 const FilterPanel: React.FC<FilterPanelProps> = ({ filters, onFilterChange }) => {
+  
   const regions = ['华北', '华东', '华南', '西南', '西北'];
 
   const handleTimeRangeChange = (range: FilterState['timeRange']) => {
     onFilterChange({ ...filters, timeRange: range });
   };
 
-  const handleRegionToggle = (region: string) => {
+ const handleRegionToggle = (region: string) => {
     const newRegions = filters.regions.includes(region)
       ? filters.regions.filter((r) => r !== region)
       : [...filters.regions, region];
     onFilterChange({ ...filters, regions: newRegions });
   };
 
-  const handleMinRevenueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+ const handleMinRevenueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onFilterChange({ ...filters, minRevenue: parseInt(e.target.value) || 0 });
   };
 
   return (
     <div className="card mb-6">
       <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">筛选条件</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">时间范围</label>
           <TimeRangeSelector
